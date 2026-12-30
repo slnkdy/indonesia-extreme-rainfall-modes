@@ -1,0 +1,72 @@
+# Modes of extreme rainfall over Indonesia, 1980 to 2020
+
+Does the heaviest daily rainfall of each year follow a large-scale pattern over Indonesia, and does that pattern repeat at a regular interval? This project applies principal component analysis (PCA) and wavelet analysis to 41 years of annual maximum daily rainfall.
+
+It began as my final assignment for a weather and climate data analysis course (ME3202) at Institut Teknologi Bandung in 2024. The code here is a later rewrite with a corrected method.
+
+## Main results
+
+**There is no dominant pattern.** The first four modes explain 6.9%, 6.3%, 5.9% and 4.8% of the variance. Their sampling errors overlap, so they cannot be treated as separate physical patterns.
+
+**No period is statistically significant over the whole record.** The strongest signal in mode 1 has a period of about 9 years, but it stays below the 95% level for red noise. Mode 4 comes close to that level at a period of about 3 years. Short bursts at periods of 2 to 4 years do pass the test in modes 3 and 4, but they cover about 5% of the reliable area, which is what chance alone would give.
+
+Annual maximum rainfall is a very local quantity. One storm can set the value for a grid cell, so weak large-scale modes are a plausible outcome.
+
+![Variance explained by each mode](figures/variance.png)
+
+![Spatial patterns and scores of the first four modes](figures/modes.png)
+
+Each map shows the rainfall anomaly that goes with one standard deviation of the score on its right.
+
+![Wavelet power of the four mode scores](figures/wavelets.png)
+
+Black contours mark power above the 95% level. Hatching marks the zone where the ends of the record affect the result.
+
+## Method
+
+1. Remove the linear trend at every grid cell.
+2. Run an S-mode PCA, with years as samples and grid cells as variables. Cells are weighted by the square root of the cosine of latitude.
+3. Estimate the sampling error of each mode with the rule of North et al. (1982).
+4. Compute the Morlet wavelet spectrum of each score and test it against red noise, following Torrence and Compo (1998).
+
+### What changed from the assignment
+
+| Assignment | This version |
+|---|---|
+| Grid cells as samples, which removes the regional mean of every year | Years as samples |
+| No area weights | Weights based on latitude |
+| Fixed lag-1 autocorrelation of 0.72 in the wavelet test | Estimated from each series (0 to 0.39) |
+| One wavelet scale per octave | Eight scales per octave |
+| Modes chosen from the scree plot by eye | Sampling error reported for each mode |
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+pytest                                              # uses synthetic data
+python scripts/run_analysis.py annual_maximum.nc    # writes results/ and figures/
+```
+
+The input is a NetCDF file with one variable in mm per day and the dimensions `time`, `lat` and `lon`. The first run downloads a coastline from Natural Earth.
+
+## Data
+
+Rainfall comes from MSWEP at 0.1° resolution, for 95 to 141°E and 15°S to 15°N. The rainfall file is not included. MSWEP is available from [GloH2O](https://www.gloh2o.org/mswep/) for non-commercial use under CC BY-NC 4.0. The figures and the files in `results/` are derived from it and carry the same terms.
+
+## Limitations
+
+- The record has 41 years, so periods longer than about 10 years can barely be tested.
+- The domain covers sea and neighbouring countries as well as Indonesia.
+- The year 1980 has a very large score in modes 1 to 3 and has a strong influence on them.
+- Several patterns contain round spots of high values. They may come from single storms or from the way the dataset blends rain gauges. This was not tested.
+- Links to climate drivers such as ENSO were not tested.
+
+## References
+
+- Beck, H. E., et al. (2019). MSWEP V2 global 3-hourly 0.1° precipitation: methodology and quantitative assessment. *Bulletin of the American Meteorological Society*, 100, 473-500. [doi:10.1175/BAMS-D-17-0138.1](https://doi.org/10.1175/BAMS-D-17-0138.1)
+- North, G. R., et al. (1982). Sampling errors in the estimation of empirical orthogonal functions. *Monthly Weather Review*, 110, 699-706.
+- Torrence, C., and Compo, G. P. (1998). A practical guide to wavelet analysis. *Bulletin of the American Meteorological Society*, 79, 61-78.
+
+## Author
+
+Shulhan Al Khalidy. The code is released under the [MIT Licence](LICENSE).
