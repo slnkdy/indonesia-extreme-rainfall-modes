@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/banner-dark.jpg">
-  <img src="figures/banner-light.jpg" alt="Modes of extreme rainfall over Indonesia, 1980 to 2020. Coursework, Institut Teknologi Bandung, 2024.">
+  <img src="figures/banner-light.jpg" alt="Modes of extreme rainfall over Indonesia, 1980 to 2020. Project, Institut Teknologi Bandung, 2024.">
 </picture>
 
 Does the heaviest daily rainfall of each year follow a large-scale pattern over Indonesia, and does that pattern repeat at a regular interval? This project applies principal component analysis (PCA) and wavelet analysis to 41 years of annual maximum daily rainfall.
 
-It began as my final assignment for a weather and climate data analysis course (ME3202) at Institut Teknologi Bandung in 2024. The code here is a later rewrite with a corrected method.
+I started this project in 2024 during my BSc in Meteorology at Institut Teknologi Bandung. The code here is a later rewrite with a corrected method.
 
 ## Where the heaviest days fall
 
@@ -38,9 +38,9 @@ Black contours mark power above the 95% level. Hatching marks the zone where the
 3. Estimate the sampling error of each mode with the rule of North et al. (1982).
 4. Compute the Morlet wavelet spectrum of each score and test it against red noise, following Torrence and Compo (1998).
 
-### What changed from the assignment
+### What changed from the first version
 
-| Assignment | This version |
+| First version | This version |
 |---|---|
 | Grid cells as samples, which removes the regional mean of every year | Years as samples |
 | No area weights | Weights based on latitude |
