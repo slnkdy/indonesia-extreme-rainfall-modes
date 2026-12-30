@@ -1,8 +1,17 @@
-# Modes of extreme rainfall over Indonesia, 1980 to 2020
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/banner-dark.jpg">
+  <img src="figures/banner-light.jpg" alt="Modes of extreme rainfall over Indonesia, 1980 to 2020. Coursework, Institut Teknologi Bandung, 2024.">
+</picture>
 
 Does the heaviest daily rainfall of each year follow a large-scale pattern over Indonesia, and does that pattern repeat at a regular interval? This project applies principal component analysis (PCA) and wavelet analysis to 41 years of annual maximum daily rainfall.
 
 It began as my final assignment for a weather and climate data analysis course (ME3202) at Institut Teknologi Bandung in 2024. The code here is a later rewrite with a corrected method.
+
+## Where the heaviest days fall
+
+![Mean annual maximum daily rainfall, 1980 to 2020](figures/mean_maximum.png)
+
+The wettest day of an average year brings about 70 mm at a typical grid cell. The highest values lie along coasts that face the open sea, such as western Sumatra, north-western Borneo, the eastern Malay Peninsula and the eastern Philippines. The analysis below looks at how these yearly maxima vary from one year to the next.
 
 ## Main results
 

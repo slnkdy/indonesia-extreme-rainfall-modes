@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xarray as xr
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import ScalarFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,26 @@ plt.rcParams.update(
      "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": GRID,
      "axes.spines.top": False, "axes.spines.right": False}
 )
+
+
+def plot_mean(rainfall, path):
+    """Average of the 41 yearly maxima at every grid cell."""
+    mean = rainfall.mean("time")
+    fig = plt.figure(figsize=(11, 6.6))
+    ax = fig.add_subplot(projection=ccrs.PlateCarree())
+    colours = ["#f7fafd", "#b9d6f5", "#5a9ce6", "#1f64b4", "#0b2c5a"]
+    cmap = LinearSegmentedColormap.from_list("rain", colours)
+    image = ax.pcolormesh(rainfall["lon"], rainfall["lat"], mean, cmap=cmap,
+                          vmin=float(mean.quantile(0.02)), vmax=float(mean.quantile(0.98)),
+                          rasterized=True)
+    ax.coastlines("50m", linewidth=0.8, color=INK)
+    ax.spines["geo"].set_edgecolor(GRID)
+    ax.set_title("Mean annual maximum daily rainfall, 1980 to 2020", loc="left",
+                 fontsize=13, fontweight="bold")
+    bar = fig.colorbar(image, ax=ax, shrink=0.8, pad=0.02, extend="both", label="mm per day")
+    bar.outline.set_visible(False)
+    fig.savefig(path, dpi=160, bbox_inches="tight")
+    plt.close(fig)
 
 
 def plot_variance(result, path, n=15):
@@ -132,6 +153,7 @@ def main():
     (ROOT / "figures").mkdir(exist_ok=True)
     summary.to_csv(ROOT / "results" / "modes_summary.csv", index=False)
     scores.to_csv(ROOT / "results" / "mode_scores.csv", index_label="year")
+    plot_mean(rainfall, ROOT / "figures" / "mean_maximum.png")
     plot_variance(result, ROOT / "figures" / "variance.png")
     plot_modes(result, years, ROOT / "figures" / "modes.png")
     plot_wavelets(spectra, years, ROOT / "figures" / "wavelets.png")
