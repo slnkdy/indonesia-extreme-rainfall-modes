@@ -3,7 +3,7 @@
   <img src="figures/banner-light.jpg" alt="Modes of extreme rainfall over Indonesia, 1980 to 2020. Project, Institut Teknologi Bandung, 2024.">
 </picture>
 
-Does the heaviest daily rainfall of each year follow a large-scale pattern over Indonesia, and does that pattern repeat at a regular interval? This project applies principal component analysis (PCA) and wavelet analysis to 41 years of annual maximum daily rainfall.
+This project tests whether the annual maximum of daily rainfall over Indonesia follows a large-scale pattern, and whether that pattern repeats at a regular interval. It applies principal component analysis (PCA) and wavelet analysis to 41 years of data.
 
 I started this project in 2024 during my BSc in Meteorology at Institut Teknologi Bandung. The code here is a later rewrite with a corrected method.
 
@@ -11,25 +11,23 @@ I started this project in 2024 during my BSc in Meteorology at Institut Teknolog
 
 ![Mean annual maximum daily rainfall, 1980 to 2020](figures/mean_maximum.png)
 
-The wettest day of an average year brings about 70 mm at a typical grid cell. The highest values lie along coasts that face the open sea, such as western Sumatra, north-western Borneo, the eastern Malay Peninsula and the eastern Philippines. The analysis below looks at how these yearly maxima vary from one year to the next.
+The wettest day of an average year brings about 70 mm at a typical grid cell. The highest values lie along coasts that face the open sea, such as western Sumatra, north-western Borneo, the eastern Malay Peninsula and the eastern Philippines. The analysis below looks at how these annual maxima vary from one year to the next.
 
 ## Main results
 
-**There is no dominant pattern.** The first four modes explain 6.9%, 6.3%, 5.9% and 4.8% of the variance. Their sampling errors overlap, so they cannot be treated as separate physical patterns.
+No single pattern dominates. The first four modes explain 6.9%, 6.3%, 5.9% and 4.8% of the variance, and their sampling errors overlap, so they cannot be treated as separate physical patterns. Annual maximum rainfall is a very local quantity. One storm can set the value for a grid cell, so weak large-scale modes are a plausible outcome.
 
-**No period is statistically significant over the whole record.** The strongest signal in mode 1 has a period of about 9 years, but it stays below the 95% level for red noise. Mode 4 comes close to that level at a period of about 3 years. Short bursts at periods of 2 to 4 years do pass the test in modes 3 and 4, but they cover about 5% of the reliable area, which is what chance alone would give.
-
-Annual maximum rainfall is a very local quantity. One storm can set the value for a grid cell, so weak large-scale modes are a plausible outcome.
+No period is statistically significant over the whole record either. The strongest signal in mode 1 has a period of about 9 years, but it stays below the 95% level for red noise. Mode 4 comes close to that level at a period of about 3 years. Short bursts at periods of 2 to 4 years do pass the test in modes 3 and 4, but they cover about 5% of the reliable area, which is what chance alone would give.
 
 ![Variance explained by each mode](figures/variance.png)
 
 ![Spatial patterns and scores of the first four modes](figures/modes.png)
 
-Each map shows the rainfall anomaly that goes with one standard deviation of the score on its right.
+*Each map shows the rainfall anomaly for one standard deviation of the score below it.*
 
 ![Wavelet power of the four mode scores](figures/wavelets.png)
 
-Black contours mark power above the 95% level. Hatching marks the zone where the ends of the record affect the result.
+*Black contours mark power above the 95% level. Hatching marks the cone of influence, where the ends of the record affect the result.*
 
 ## Method
 
@@ -60,7 +58,7 @@ The input is a NetCDF file with one variable in mm per day and the dimensions `t
 
 ## Data
 
-Rainfall comes from MSWEP at 0.1° resolution, for 95 to 141°E and 15°S to 15°N. The rainfall file is not included. MSWEP is available from [GloH2O](https://www.gloh2o.org/mswep/) for non-commercial use under CC BY-NC 4.0. The figures and the files in `results/` are derived from it and carry the same terms.
+Rainfall comes from MSWEP (Multi-Source Weighted-Ensemble Precipitation) at 0.1° resolution, for 95 to 141°E and 15°S to 15°N. The rainfall file is not included. MSWEP is available from [GloH2O](https://www.gloh2o.org/mswep/) for non-commercial use under CC BY-NC 4.0. The figures and the files in `results/` are derived from it and carry the same terms.
 
 ## Limitations
 
@@ -68,7 +66,7 @@ Rainfall comes from MSWEP at 0.1° resolution, for 95 to 141°E and 15°S to 15�
 - The domain covers sea and neighbouring countries as well as Indonesia.
 - The year 1980 has a very large score in modes 1 to 3 and has a strong influence on them.
 - Several patterns contain round spots of high values. They may come from single storms or from the way the dataset blends rain gauges. This was not tested.
-- Links to climate drivers such as ENSO were not tested.
+- Links to climate drivers such as the El Niño-Southern Oscillation were not tested.
 
 ## References
 

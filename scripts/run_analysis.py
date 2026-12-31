@@ -38,7 +38,7 @@ def plot_mean(rainfall, path):
     ax = fig.add_subplot(projection=ccrs.PlateCarree())
     colours = ["#f7fafd", "#b9d6f5", "#5a9ce6", "#1f64b4", "#0b2c5a"]
     cmap = LinearSegmentedColormap.from_list("rain", colours)
-    image = ax.pcolormesh(rainfall["lon"], rainfall["lat"], mean, cmap=cmap,
+    image = ax.pcolormesh(rainfall["lon"], rainfall["lat"], mean, cmap=cmap, shading="gouraud",
                           vmin=float(mean.quantile(0.02)), vmax=float(mean.quantile(0.98)),
                           rasterized=True)
     ax.coastlines("50m", linewidth=0.8, color=INK)
@@ -64,25 +64,29 @@ def plot_variance(result, path, n=15):
 
 
 def plot_modes(result, years, path):
-    fig = plt.figure(figsize=(12, 3 * N_MODES))
-    grid = fig.add_gridspec(N_MODES, 2, width_ratios=[1.25, 1], hspace=0.35, wspace=0.12)
+    """Two modes per row, each with its map above its score."""
+    fig = plt.figure(figsize=(13, 11.6), layout="constrained")
+    grid = fig.add_gridspec(5, 2, height_ratios=[2.7, 1, 2.7, 1, 0.1])
     limit = float(np.nanpercentile(np.abs(result["pattern"]), 99))
     for i in range(N_MODES):
-        ax = fig.add_subplot(grid[i, 0], projection=ccrs.PlateCarree())
-        image = ax.pcolormesh(result["lon"], result["lat"], result["pattern"][i],
+        row, column = 2 * (i // 2), i % 2
+        ax = fig.add_subplot(grid[row, column], projection=ccrs.PlateCarree())
+        image = ax.pcolormesh(result["lon"], result["lat"], result["pattern"][i], shading="gouraud",
                               cmap="RdBu", vmin=-limit, vmax=limit, rasterized=True)
-        ax.coastlines("50m", linewidth=0.6, color=INK)
+        ax.coastlines("50m", linewidth=0.7, color=INK)
         ax.spines["geo"].set_edgecolor(GRID)
         ax.set_title(f"Mode {i + 1} ({float(result['variance'][i]):.1f}% of variance)",
-                     loc="left", fontweight="bold")
-        fig.colorbar(image, ax=ax, shrink=0.85, pad=0.02, extend="both", label="mm")
+                     loc="left", fontweight="bold", fontsize=13)
 
-        ax = fig.add_subplot(grid[i, 1])
+        ax = fig.add_subplot(grid[row + 1, column])
         ax.axhline(0, color=MUTED, linewidth=0.8)
         ax.plot(years, result["score"][:, i], color=BLUE, linewidth=2)
-        ax.set_title("Score (standard deviations)", loc="left", fontsize=10)
+        ax.set_xlim(years[0], years[-1])
+        ax.set_ylabel("Score (SD)")
         ax.grid(axis="y", color=GRID)
-    fig.savefig(path, dpi=130, bbox_inches="tight")
+    fig.colorbar(image, cax=fig.add_subplot(grid[4, :]), orientation="horizontal", extend="both",
+                 label="Rainfall anomaly for a score of one standard deviation (mm)")
+    fig.savefig(path, dpi=140)
     plt.close(fig)
 
 
