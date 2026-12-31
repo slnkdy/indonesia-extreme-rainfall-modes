@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import cartopy.crs as ccrs
+import cartopy.feature as cfeature
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -42,6 +43,7 @@ def plot_mean(rainfall, path):
                           vmin=float(mean.quantile(0.02)), vmax=float(mean.quantile(0.98)),
                           rasterized=True)
     ax.coastlines("50m", linewidth=0.8, color=INK)
+    ax.add_feature(cfeature.BORDERS.with_scale("50m"), linewidth=0.9, edgecolor=INK, linestyle="--")
     ax.spines["geo"].set_edgecolor(GRID)
     ax.set_title("Mean annual maximum daily rainfall, 1980 to 2020", loc="left",
                  fontsize=13, fontweight="bold")
@@ -74,6 +76,7 @@ def plot_modes(result, years, path):
         image = ax.pcolormesh(result["lon"], result["lat"], result["pattern"][i], shading="gouraud",
                               cmap="RdBu", vmin=-limit, vmax=limit, rasterized=True)
         ax.coastlines("50m", linewidth=0.7, color=INK)
+        ax.add_feature(cfeature.BORDERS.with_scale("50m"), linewidth=0.9, edgecolor=INK, linestyle="--")
         ax.spines["geo"].set_edgecolor(GRID)
         ax.set_title(f"Mode {i + 1} ({float(result['variance'][i]):.1f}% of variance)",
                      loc="left", fontweight="bold", fontsize=13)

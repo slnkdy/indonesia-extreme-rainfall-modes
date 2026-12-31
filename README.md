@@ -23,7 +23,7 @@ No period is statistically significant over the whole record either. The stronge
 
 ![Spatial patterns and scores of the first four modes](figures/modes.png)
 
-*Each map shows the rainfall anomaly for one standard deviation of the score below it.*
+*Each map shows the rainfall anomaly for one standard deviation of the score below it. Dashed lines are national borders.*
 
 ![Wavelet power of the four mode scores](figures/wavelets.png)
 
